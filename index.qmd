@@ -3,6 +3,7 @@ title: "PRS-CS and PRS-CSx"
 subtitle: "Practical workflows for Bayesian polygenic scoring"
 author:
   - name: Lucas Toshio Ito
+    url: https://lucastoshioito.github.io/
     email: lucas.toshio.ito@gmail.com
     orcid: 0000-0001-9713-8687
     affiliations:
