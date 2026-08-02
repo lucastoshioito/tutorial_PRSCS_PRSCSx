@@ -6,6 +6,10 @@ date: last-modified
 
 **PRS-CSx** jointly models GWAS summary statistics from multiple populations using coupled continuous-shrinkage priors. It produces population-specific posterior effects and can also return meta-analyzed effects.
 
+::: {.callout-tip}
+Prefer a reusable file? [Download the PRS-CSx shell template](examples/run_prscsx.sh), edit its inputs, and begin with the chromosome 22 test.
+:::
+
 ## Install and check
 
 ```bash
