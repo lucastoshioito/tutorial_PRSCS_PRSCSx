@@ -49,7 +49,7 @@ These three arguments are positional and must use the same population order:
 ```
 
 ::: {.callout-warning}
-If the file order, GWAS sample sizes, or population labels do not match, the analysis can run with incorrectly assigned inputs. Check the ordering explicitly before submitting jobs.
+List the GWAS files, sample sizes, and population labels in the same population order. In the example above, `eur_sumstats.txt`, `200000`, and `EUR` describe the first population; `eas_sumstats.txt`, `100000`, and `EAS` describe the second.
 :::
 
 ## Test chromosome 22
@@ -130,4 +130,3 @@ Use the same workflow shown on the [PRS-CS page](prscs.qmd#basic-evaluation-in-r
 ::: {.callout-important}
 Cross-population prediction does not remove ancestry-related limitations. Document the discovery populations, LD references, target population, score-combination strategy, and validation procedure.
 :::
-

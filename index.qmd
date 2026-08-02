@@ -57,6 +57,5 @@ The official tools also accept `BETA`/`OR` with `P`, but `SE` is preferred. Extr
 - Confirm the genome build and variant identifiers.
 - Confirm that `A1` is the effect allele in every input file.
 - Remove duplicate or ambiguous records according to the analysis plan.
-- Keep the ordering of files, sample sizes, and population labels identical in PRS-CSx.
+- In PRS-CSx, list the GWAS files, sample sizes, and population labels in the same population order. If the European GWAS is listed first, its sample size and `EUR` label must also be listed first.
 - Use an independent validation set if tuning parameters or combining population-specific scores.
-
