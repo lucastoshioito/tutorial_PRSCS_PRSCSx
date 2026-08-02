@@ -107,7 +107,7 @@ plink \
 
 ## Basic evaluation in R
 
-```{r}
+```r
 library(dplyr)
 library(ggplot2)
 
@@ -146,4 +146,3 @@ summary(full_model)
 ::: {.callout-important}
 Do not tune `phi`, select covariates, or report predictive performance in the same sample used for the final evaluation. The appropriate model and metrics depend on the study design and outcome.
 :::
-
