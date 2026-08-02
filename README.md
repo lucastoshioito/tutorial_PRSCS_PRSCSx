@@ -4,5 +4,4 @@ Practical command-line notes for calculating polygenic scores with PRS-CS and PR
 
 The website is built with [Quarto](https://quarto.org/) and published at [lucastoshioito.github.io/tutorial_PRSCS_PRSCSx](https://lucastoshioito.github.io/tutorial_PRSCS_PRSCSx/).
 
-The original 2023 Markdown guides remain in the repository for reference. The maintained website pages are `index.qmd`, `prscs.qmd`, and `prscsx.qmd`.
-
+The earlier 2023 versions are preserved as `legacy_prscs_2023.md` and `legacy_prscsx_2023.md`. The maintained website pages are `index.qmd`, `prscs.qmd`, and `prscsx.qmd`.
