@@ -59,3 +59,12 @@ The official tools also accept `BETA`/`OR` with `P`, but `SE` is preferred. Extr
 - Remove duplicate or ambiguous records according to the analysis plan.
 - In PRS-CSx, list the GWAS files, sample sizes, and population labels in the same population order. If the European GWAS is listed first, its sample size and `EUR` label must also be listed first.
 - Use an independent validation set if tuning parameters or combining population-specific scores.
+
+## Reusable command templates
+
+The repository includes compact shell scripts for running a chromosome 22 test before expanding to the autosomes:
+
+- [Download the PRS-CS template](examples/run_prscs.sh)
+- [Download the PRS-CSx template](examples/run_prscsx.sh)
+
+Edit the paths and sample sizes at the top of each file before running it. The tutorial pages remain the source for explanations and analysis decisions; the scripts are practical starting points.
