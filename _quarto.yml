@@ -1,0 +1,48 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - prscs.qmd
+    - prscsx.qmd
+
+website:
+  title: "PRS-CS and PRS-CSx"
+  site-url: "https://lucastoshioito.github.io/tutorial_PRSCS_PRSCSx/"
+  description: "Practical command-line notes for calculating polygenic scores with PRS-CS and PRS-CSx."
+  favicon: favicon.svg
+  search: true
+  repo-url: "https://github.com/lucastoshioito/tutorial_PRSCS_PRSCSx"
+  repo-actions: [source, issue]
+  navbar:
+    left:
+      - href: index.qmd
+        text: Overview
+      - href: prscs.qmd
+        text: PRS-CS
+      - href: prscsx.qmd
+        text: PRS-CSx
+    right:
+      - icon: github
+        href: "https://github.com/lucastoshioito/tutorial_PRSCS_PRSCSx"
+        aria-label: GitHub repository
+  page-footer:
+    left: "Lucas Toshio Ito"
+    right: "Built with Quarto"
+
+format:
+  html:
+    theme:
+      light: flatly
+      dark: darkly
+    toc: true
+    toc-location: left
+    toc-title: Contents
+    number-sections: false
+    highlight-style: github
+    code-copy: true
+    code-overflow: wrap
+
+execute:
+  enabled: false
+
