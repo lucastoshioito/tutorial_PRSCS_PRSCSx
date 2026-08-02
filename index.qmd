@@ -1,0 +1,62 @@
+---
+title: "PRS-CS and PRS-CSx"
+subtitle: "Practical workflows for Bayesian polygenic scoring"
+author:
+  - name: Lucas Toshio Ito
+    email: lucas.toshio.ito@gmail.com
+    orcid: 0000-0001-9713-8687
+    affiliations:
+      - name: Universidade Federal de São Paulo (UNIFESP)
+date: last-modified
+toc: false
+---
+
+This guide collects the commands and checks I commonly need when calculating polygenic scores with **PRS-CS** and **PRS-CSx**. It focuses on moving from harmonized GWAS summary statistics to posterior SNP effects, individual-level scores, and a basic association model.
+
+::: {.callout-important}
+These notes are a practical companion, not a replacement for the official [PRS-CS](https://github.com/getian107/PRScs) and [PRS-CSx](https://github.com/getian107/PRScsx) documentation. Check the original repositories when software options or reference panels change.
+:::
+
+## Which method should I use?
+
+| Method | Discovery GWAS | Main use |
+|---|---|---|
+| [PRS-CS](prscs.qmd) | One population | Infer posterior SNP effects using an ancestry-matched LD reference panel. |
+| [PRS-CSx](prscsx.qmd) | Two or more populations | Share information across populations and improve cross-population prediction. |
+
+The LD reference panel should match the ancestry of the **discovery GWAS**, while the target `.bim` file tells the software which variants are available in the scoring dataset.
+
+## Shared workflow
+
+1. Harmonize and format the GWAS summary statistics.
+2. Prepare the LD reference panel and target genotype prefix.
+3. Run PRS-CS or PRS-CSx, preferably one chromosome per job.
+4. Combine the chromosome-specific posterior effects.
+5. Calculate individual scores with PLINK.
+6. Standardize and evaluate the score with ancestry principal components and other planned covariates.
+
+## Input format
+
+The recommended format uses `BETA` or `OR` together with `SE`:
+
+```text
+SNP          A1   A2   BETA      SE
+rs4970383    C    A    -0.0064   0.0090
+rs4475691    C    T    -0.0145   0.0094
+rs13302982   A    G    -0.0232   0.0199
+```
+
+`A1` is the effect allele. When `OR` is supplied, `SE` must be the standard error of the log odds ratio.
+
+::: {.callout-warning}
+The official tools also accept `BETA`/`OR` with `P`, but `SE` is preferred. Extremely small p-values may be truncated in the p-value input route and reduce prediction accuracy for traits with highly significant loci.
+:::
+
+## Before running
+
+- Confirm the genome build and variant identifiers.
+- Confirm that `A1` is the effect allele in every input file.
+- Remove duplicate or ambiguous records according to the analysis plan.
+- Keep the ordering of files, sample sizes, and population labels identical in PRS-CSx.
+- Use an independent validation set if tuning parameters or combining population-specific scores.
+
